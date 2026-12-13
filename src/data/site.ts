@@ -57,6 +57,7 @@ export const NAV_LINKS = [
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
+  { id: 'events', label: 'Events' },
   { id: 'certifications', label: 'Certifications' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
@@ -212,9 +213,9 @@ export type Experience = {
   id: string;
   org: string;
   role: string;
-  duration: string;
+  duration?: string;
   type: string;
-  summary: string;
+  summary?: string;
   outcomes: string[];
   tech: string[];
   status: 'Completed' | 'Ongoing';
@@ -262,8 +263,6 @@ export const EXPERIENCES: Experience[] = [
     role: 'Virtual Data Science Explorer',
     duration: '4 Weeks',
     type: 'Virtual Program',
-    summary:
-      'Completed a four-week virtual data science program covering practical data workflows and statistical exploration.',
     outcomes: [],
     tech: ['Python', 'Data Collection', 'Data Cleaning', 'Data Visualization', 'Statistical Analysis'],
     status: 'Completed',
@@ -273,10 +272,7 @@ export const EXPERIENCES: Experience[] = [
     id: 'tech-vedhu',
     org: 'Tech Vedhu',
     role: 'Ongoing Technical Training',
-    duration: 'Currently ongoing',
     type: 'Technical Training',
-    summary:
-      'Building practical depth in data science and data analytics through continuous, industry-oriented technical learning.',
     outcomes: [],
     tech: ['Python', 'SQL', 'Excel', 'Power BI', 'Tableau', 'Pandas', 'NumPy'],
     status: 'Ongoing',

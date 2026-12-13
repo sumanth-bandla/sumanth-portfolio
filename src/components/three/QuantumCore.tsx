@@ -78,7 +78,7 @@ export function QuantumCore({
   const ringC = useRef<THREE.Mesh>(null);
 
   const rim = useMemo(() => fresnelMaterial(rimColor, 1.05, 2.4), [rimColor]);
-  const inner = useMemo(() => fresnelMaterial('#8b5cf6', 0.55, 3.2), []);
+  const inner = useMemo(() => fresnelMaterial('#4A90C2', 0.55, 3.2), []);
 
   useFrame((state, delta) => {
     const g = group.current;
@@ -160,11 +160,11 @@ export function QuantumCore({
       </mesh>
       <mesh ref={ringB} rotation={[Math.PI / 3.1, Math.PI / 5, 0]}>
         <torusGeometry args={[radius * 1.85, 0.006, 8, 96]} />
-        <meshBasicMaterial color="#8b5cf6" transparent opacity={0.45} blending={THREE.AdditiveBlending} />
+        <meshBasicMaterial color="#4A90C2" transparent opacity={0.4} blending={THREE.AdditiveBlending} />
       </mesh>
       <mesh ref={ringC} rotation={[Math.PI / 1.7, 0, Math.PI / 3]}>
         <torusGeometry args={[radius * 2.15, 0.004, 8, 96]} />
-        <meshBasicMaterial color="#5eead4" transparent opacity={0.28} blending={THREE.AdditiveBlending} />
+        <meshBasicMaterial color="#D8B66A" transparent opacity={0.32} blending={THREE.AdditiveBlending} />
       </mesh>
     </group>
   );

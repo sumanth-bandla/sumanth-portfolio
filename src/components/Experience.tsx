@@ -68,9 +68,12 @@ export function Experience() {
                           experience.status === 'Ongoing' ? 'bg-neon-mint' : 'bg-neon-cyan'
                         }`}
                       />
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex items-center gap-2.5">
-                          <span className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-neon-cyan">
+                      <span className="absolute right-5 top-4 font-mono text-[44px] font-semibold leading-none text-white/[0.035] sm:text-[52px]" aria-hidden>
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <div className="flex flex-wrap items-start justify-between gap-3 pr-10">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-neon-cyan">
                             {experience.status === 'Ongoing' ? (
                               <Timer size={16} aria-hidden />
                             ) : experience.type === 'Virtual Program' ? (
@@ -81,7 +84,10 @@ export function Experience() {
                               <Briefcase size={16} aria-hidden />
                             )}
                           </span>
-                          <h3 className="text-base font-semibold text-white">{experience.org}</h3>
+                          <div className="min-w-0">
+                            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-slate-500">Organization</p>
+                            <h3 className="mt-0.5 text-base font-semibold text-white">{experience.org}</h3>
+                          </div>
                         </div>
                         <span
                           className={`chip font-mono text-[10px] uppercase tracking-[0.14em] ${
@@ -94,11 +100,17 @@ export function Experience() {
                         </span>
                       </div>
 
-                      <p className="mt-4 text-sm font-medium text-neon-cyan/90">{experience.role}</p>
-                      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px]">
-                        <span className="num text-slate-400">{experience.duration}</span>
-                        <span aria-hidden className="h-1 w-1 rounded-full bg-white/20" />
-                        <span className="font-mono uppercase tracking-[0.12em] text-slate-500">{experience.type}</span>
+                      <div className="mt-5 border-t border-white/[0.07] pt-4">
+                        <p className="text-sm font-semibold text-neon-cyan/90">{experience.role}</p>
+                        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px]">
+                          {experience.duration ? (
+                            <>
+                              <span className="num text-slate-400">{experience.duration}</span>
+                              <span aria-hidden className="h-1 w-1 rounded-full bg-white/20" />
+                            </>
+                          ) : null}
+                          <span className="font-mono uppercase tracking-[0.12em] text-slate-500">{experience.type}</span>
+                        </div>
                       </div>
 
                       {experience.certificateDate ? (
