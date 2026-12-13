@@ -217,6 +217,10 @@ export type Experience = {
   summary: string;
   outcomes: string[];
   tech: string[];
+  status: 'Completed' | 'Ongoing';
+  certificateDate?: string;
+  certificateUrl?: string;
+  trainingDomains?: string[];
 };
 
 export const EXPERIENCES: Experience[] = [
@@ -229,11 +233,12 @@ export const EXPERIENCES: Experience[] = [
     summary:
       'Worked on front-end development tasks, building responsive interfaces and translating designs into clean, maintainable UI code.',
     outcomes: [
-      'Built responsive, component-based web interfaces',
-      'Practiced HTML, CSS, JavaScript layout and interaction patterns',
-      'Improved attention to UI detail, structure and accessibility basics',
+      'Built responsive, component-based web interfaces.',
+      'Practiced HTML, CSS, JavaScript layout and interaction patterns.',
+      'Improved UI structure, accessibility basics and attention to detail.',
     ],
     tech: ['HTML', 'CSS', 'JavaScript', 'Responsive UI'],
+    status: 'Completed',
   },
   {
     id: 'codsoft',
@@ -242,13 +247,40 @@ export const EXPERIENCES: Experience[] = [
     duration: 'August 2026',
     type: 'Internship',
     summary:
-      'Applied data analytics workflows to real datasets, focusing on cleaning, exploration and communicating findings.',
+      'Applied data analytics workflows to real datasets, focusing on data cleaning, exploration and communicating findings.',
     outcomes: [
-      'Cleaned and prepared datasets for analysis',
-      'Created summaries and visualizations of key metrics',
-      'Strengthened SQL and spreadsheet-based reporting habits',
+      'Cleaned and prepared datasets for analysis.',
+      'Created summaries and visualizations of key metrics.',
+      'Strengthened SQL and spreadsheet-based reporting skills.',
     ],
     tech: ['Python', 'SQL', 'Excel', 'Data Analytics'],
+    status: 'Completed',
+  },
+  {
+    id: 'yuva-intern',
+    org: 'YuvaIntern',
+    role: 'Virtual Data Science Explorer',
+    duration: '4 Weeks',
+    type: 'Virtual Program',
+    summary:
+      'Completed a four-week virtual data science program covering practical data workflows and statistical exploration.',
+    outcomes: [],
+    tech: ['Python', 'Data Collection', 'Data Cleaning', 'Data Visualization', 'Statistical Analysis'],
+    status: 'Completed',
+    certificateDate: '21 August 2026',
+  },
+  {
+    id: 'tech-vedhu',
+    org: 'Tech Vedhu',
+    role: 'Ongoing Technical Training',
+    duration: 'Currently ongoing',
+    type: 'Technical Training',
+    summary:
+      'Building practical depth in data science and data analytics through continuous, industry-oriented technical learning.',
+    outcomes: [],
+    tech: ['Python', 'SQL', 'Excel', 'Power BI', 'Tableau', 'Pandas', 'NumPy'],
+    status: 'Ongoing',
+    trainingDomains: ['Data Science', 'Data Analytics'],
   },
 ];
 
@@ -385,18 +417,52 @@ export const SCORE_CARD = {
 export const EDUCATION = [
   {
     id: 'rkce',
-    school: 'RK College of Engineering, Vijayawada',
+    school: 'RK College of Engineering',
+    location: 'Vijayawada, Andhra Pradesh, India',
+    qualification: 'Undergraduate',
+    status: 'Currently Pursuing',
     degree: 'B.Tech — Computer Science & Engineering (Data Science)',
     duration: '2023 – 2027',
     detail:
-      'Undergraduate coursework with a Data Science specialization, covering programming, databases, statistics and analytics, alongside self-directed study in quantum computing.',
+      'Pursuing an undergraduate degree specializing in Data Science, with an academic focus on computer science fundamentals, programming, database technologies, statistics and data analytics. Alongside formal coursework, independently exploring emerging technologies, including Quantum Computing.',
+    highlights: [
+      'Computer Science Fundamentals',
+      'Data Science',
+      'Programming and Problem Solving',
+      'Database Management',
+      'Statistics and Data Analytics',
+      'Quantum Computing (Self-Learning)',
+    ],
   },
   {
     id: 'rnr',
-    school: 'RNR Junior College, Nellore',
+    school: 'RNR Junior College',
+    location: 'Nellore, Andhra Pradesh, India',
+    qualification: 'Higher Secondary',
+    status: 'Completed',
     degree: 'Intermediate',
     duration: '2021 – 2023',
-    detail: 'Higher secondary studies completed in Nellore, Andhra Pradesh.',
+    detail:
+      'Completed higher secondary education at RNR Junior College, Nellore, developing an academic foundation and essential learning skills for undergraduate engineering studies.',
+    score: '6.49 CGPA',
+    scoreDetail: '64.9%',
+    highlights: [
+      'Higher Secondary Education',
+      'Academic Foundation',
+      'Analytical Thinking',
+      'Problem-Solving Fundamentals',
+    ],
+  },
+  {
+    id: 'matrusri',
+    school: 'Matrusri English Medium School',
+    degree: 'Secondary School Certificate (SSC)',
+    duration: '2019 – 2021',
+    detail: 'Completed 10th Standard in Tirupati, Andhra Pradesh.',
+    location: 'Tirupati, Andhra Pradesh, India',
+    className: '10th Standard',
+    score: '10 CGPA',
+    scoreDetail: '100%',
   },
 ] as const;
 
